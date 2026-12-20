@@ -124,7 +124,7 @@ def pack(module_name: str):
     return f"./{output}"
 
 
-def release(
+def build(
     repo_name: str,
     md5_txt: str,
     tar_name: str,
@@ -146,7 +146,7 @@ def release(
     except Exception as e:
         print(f"发布出错: {e}, {delay}s 后重试中...")
         time.sleep(delay)
-        release(repo_name, md5_txt, tar_name, proj_name, delay, gh_token)
+        build(repo_name, md5_txt, tar_name, proj_name, delay, gh_token)
 
 
 if __name__ == "__main__":
@@ -159,7 +159,7 @@ if __name__ == "__main__":
         help="Optional GitHub token for authenticated API requests",
     )
     args = parser.parse_args()
-    release(
+    build(
         repo_name="OpenListTeam/OpenList",
         md5_txt="md5-linux-musl.txt",
         tar_name="openlist-linux-musl-arm64",

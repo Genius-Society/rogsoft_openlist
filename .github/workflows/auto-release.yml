@@ -75,16 +75,6 @@ jobs:
         run: |
           python ./build.py
           VERSION=$(cat ./*/version)
-          if [ -n "$(git status --porcelain)" ]; then
-            echo "Files are different, committing changes..."
-            git add .
-            git commit -m "Upd ver to $VERSION at $(date '+%Y-%m-%d %H:%M:%S')"
-            git push
-          else
-            echo "Files are the same, no changes."
-          fi
-          wget --header="Authorization: token $GIT_TOKEN" $BASE_URL/release.py
-          python ./release.py --ver "$VERSION" --token "$GIT_TOKEN"
           mkdir v"$VERSION"
           mv openlist.tar.gz ./v"$VERSION"
           sshpass -p "$SF_PASS" rsync -avz -e "ssh -o StrictHostKeyChecking=no" LICENSE README.md v"$VERSION" genius-society@frs.sourceforge.net:/home/frs/project/rogsoft-openlist/

@@ -20,7 +20,7 @@ echo_date ""
 echo_date "--------------------------------"
 
 for key in $(dbus listall | grep 'openlist_' | cut -d '=' -f1); do
-    dbus remove "$key"
+	dbus remove "$key"
 done
 
 rm -rf /koolshare/scripts/uninstall_openlist.sh

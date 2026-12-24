@@ -103,7 +103,7 @@ jobs:
           version: ${{ steps.version.outputs.value }}
           owner: genius-society
           repo: rogsoft-openlist
-          apikey: ${{ secrets.SF_KEY }}
+          key: ${{ secrets.SF_KEY }}
           package: openlist.tar.gz
           run_build: "false"
 
